@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/holo_foil_config.dart';
 
 /// Renders a dynamic physical thin-film diffraction grating and holographic
@@ -89,7 +90,7 @@ class HorizontalHoloFoilPainter extends CustomPainter {
           const Color(0xFF00E5FF).withValues(alpha: secondaryAlpha),
           const Color(0xFFD500F9).withValues(alpha: secondaryAlpha * 0.7),
           const Color(0xFFFFEA00).withValues(alpha: secondaryAlpha * 0.4),
-          Colors.transparent,
+          CardColors.transparent,
         ],
         stops: const [0.0, 0.35, 0.65, 1.0],
       ).createShader(rect)
@@ -112,7 +113,7 @@ class HorizontalHoloFoilPainter extends CustomPainter {
     canvas.drawRRect(
       badgeRRect,
       Paint()
-        ..color = Colors.black.withValues(alpha: 0.25)
+        ..color = CardColors.black.withValues(alpha: 0.25)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2),
     );
 
@@ -139,7 +140,7 @@ class HorizontalHoloFoilPainter extends CustomPainter {
     final linePaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.6
-      ..color = Colors.white.withValues(alpha: 0.35);
+      ..color = CardColors.white.withValues(alpha: 0.35);
 
     for (double r = 4.0; r < maxRadius; r += 3.5) {
       canvas.drawCircle(center, r, linePaint);
@@ -165,7 +166,7 @@ class HorizontalHoloFoilPainter extends CustomPainter {
     final emblemPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0
-      ..color = Colors.white.withValues(alpha: 0.85);
+      ..color = CardColors.white.withValues(alpha: 0.85);
 
     final diamondPath = Path()
       ..moveTo(center.dx, center.dy - 7)
@@ -182,7 +183,7 @@ class HorizontalHoloFoilPainter extends CustomPainter {
     final borderPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.8
-      ..color = Colors.white.withValues(alpha: 0.6);
+      ..color = CardColors.white.withValues(alpha: 0.6);
 
     canvas.drawRRect(badgeRRect, borderPaint);
   }
@@ -211,7 +212,7 @@ class HorizontalHoloFoilPainter extends CustomPainter {
 
     // Micro-hatched security lines
     final hatchPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.25)
+      ..color = CardColors.white.withValues(alpha: 0.25)
       ..strokeWidth = 0.6;
 
     for (double y = 0; y < size.height; y += 4.0) {

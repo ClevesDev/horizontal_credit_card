@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders authentic banknote security guilloche patterns, geometric intaglio
 /// borders, and a centered classical medallion crest for heritage financial cards

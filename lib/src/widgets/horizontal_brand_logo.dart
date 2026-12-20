@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_brand.dart';
 
 /// Renders crisp vector payment network brand marks for horizontal cards.
@@ -32,7 +33,7 @@ class HorizontalBrandLogo extends StatelessWidget {
                 fontWeight: FontWeight.w900,
                 fontStyle: FontStyle.italic,
                 letterSpacing: 1.5,
-                color: Colors.white,
+                color: CardColors.white,
               ),
             ),
           ),
@@ -86,7 +87,7 @@ class HorizontalBrandLogo extends StatelessWidget {
               style: TextStyle(
                 fontSize: height * 0.48,
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
+                color: CardColors.white,
                 letterSpacing: 0.8,
               ),
             ),
@@ -102,7 +103,7 @@ class HorizontalBrandLogo extends StatelessWidget {
               style: TextStyle(
                 fontSize: height * 0.6,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: CardColors.white,
               ),
             ),
             Container(
@@ -118,7 +119,7 @@ class HorizontalBrandLogo extends StatelessWidget {
               style: TextStyle(
                 fontSize: height * 0.6,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: CardColors.white,
               ),
             ),
           ],
@@ -126,8 +127,8 @@ class HorizontalBrandLogo extends StatelessWidget {
 
       case CardBrand.generic:
         return Icon(
-          Icons.credit_card,
-          color: Colors.white.withValues(alpha: 0.8),
+          CardIcons.creditCard,
+          color: CardColors.white.withValues(alpha: 0.8),
           size: height,
         );
     }

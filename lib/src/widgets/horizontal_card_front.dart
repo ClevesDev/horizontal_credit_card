@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import 'package:flutter/services.dart';
 import '../models/card_brand.dart';
 import '../models/card_text_finish.dart';
@@ -459,13 +460,13 @@ class _CopyCardNumberButtonState extends State<_CopyCardNumberButton> {
           },
           child: _copied
               ? const Icon(
-                  Icons.check_rounded,
+                  CardIcons.checkRounded,
                   key: ValueKey('copied'),
                   size: 13,
                   color: Color(0xFF10B981),
                 )
               : Icon(
-                  Icons.copy_rounded,
+                  CardIcons.copyRounded,
                   key: const ValueKey('copy'),
                   size: 13,
                   color: widget.color.withValues(alpha: 0.85),

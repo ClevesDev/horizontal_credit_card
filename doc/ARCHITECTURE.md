@@ -10,7 +10,7 @@ This document details the software architecture, design patterns, engineering tr
 
 The library is built upon four foundational engineering tenets:
 
-1. **Zero External Runtime Dependencies:** The package relies exclusively on the core Flutter SDK (`flutter/material.dart`, `dart:math`, `dart:ui`). It introduces zero transitive runtime dependencies, guaranteeing enterprise security compliance, deterministic build times, and immunity to third-party dependency deprecation or breakage.
+1. **Zero External Runtime Dependencies:** The package relies exclusively on the core Flutter SDK (`flutter/widgets.dart`, `dart:math`, `dart:ui`). It introduces zero transitive runtime dependencies, guaranteeing enterprise security compliance, deterministic build times, and immunity to third-party dependency deprecation or breakage.
 2. **Unopinionated State Interoperability:** The library enforces no proprietary state management framework (such as BLoC, Riverpod, or GetX). All interactive components expose declarative properties, standard controllers (`DynamicCvvController`), and native callback contracts (`onTap`, `onFlip`, `onCardNumberCopied`), enabling frictionless integration into any host architecture.
 3. **Hardware-Accelerated 60/120 FPS Rendering:** Rather than relying on heavy raster asset bundles, static PNGs, or external 3D runtimes, all tactile textures, foil highlights, diffraction gratings, and specular reflections are synthesized procedurally via the GPU canvas pipeline (`CustomPainter` and `Matrix4` transformations).
 4. **Strict Standard Compliance:** Spatial dimensions, corner radiuses, and physical hardware coordinates strictly adhere to the international **ISO/IEC 7810 ID-1** horizontal credit card standard ($1.586 : 1$ landscape ratio).

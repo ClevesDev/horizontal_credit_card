@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/dynamic_cvv_config.dart';
 import '../models/dynamic_cvv_controller.dart';
 
@@ -122,7 +123,7 @@ class _HorizontalDynamicCvvState extends State<HorizontalDynamicCvv>
               height: 30,
               padding: const EdgeInsets.symmetric(horizontal: 8),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: CardColors.white,
                 borderRadius: BorderRadius.circular(5),
                 border: Border.all(
                   color: isWarning
@@ -132,7 +133,7 @@ class _HorizontalDynamicCvvState extends State<HorizontalDynamicCvv>
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
+                    color: CardColors.black.withValues(alpha: 0.08),
                     blurRadius: 3,
                     offset: const Offset(0, 1.5),
                   ),

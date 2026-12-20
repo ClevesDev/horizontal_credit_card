@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders sleek, modern intersecting circular arcs and orbital rings
 /// inspired by contemporary international banking cards and fintech visual identities.

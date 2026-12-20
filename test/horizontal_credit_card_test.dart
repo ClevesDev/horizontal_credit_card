@@ -1,21 +1,32 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horizontal_credit_card/horizontal_credit_card.dart';
+
+Widget _testApp(Widget child) {
+  return WidgetsApp(
+    color: const Color(0xFF000000),
+    pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
+      return PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (context, _, __) => builder(context),
+      );
+    },
+    home: Align(alignment: Alignment.topLeft, child: child),
+  );
+}
 
 void main() {
   group('HorizontalCard Widget Tests', () {
     testWidgets('Renders HorizontalCard front face with expected details',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Alexander Wright',
-              expiryDate: '09/29',
-              cvv: '842',
-              brand: CardBrand.visa,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Alexander Wright',
+            expiryDate: '09/29',
+            cvv: '842',
+            brand: CardBrand.visa,
           ),
         ),
       );
@@ -31,17 +42,15 @@ void main() {
     testWidgets('Renders US Green Card with 3D embossed finish and Amex format',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '3759 876543 21001',
-              cardHolder: 'C F FROST',
-              expiryDate: '09/28',
-              cvv: '1001',
-              brand: CardBrand.americanExpress,
-              cardTheme: HorizontalCardTheme.greenCard,
-              textFinish: CardTextFinish.embossed,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '3759 876543 21001',
+            cardHolder: 'C F FROST',
+            expiryDate: '09/28',
+            cvv: '1001',
+            brand: CardBrand.americanExpress,
+            cardTheme: HorizontalCardTheme.greenCard,
+            textFinish: CardTextFinish.embossed,
           ),
         ),
       );
@@ -56,15 +65,13 @@ void main() {
     testWidgets('Masks card number when isMasked is true',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'John Doe',
-              expiryDate: '12/28',
-              cvv: '999',
-              isMasked: true,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'John Doe',
+            expiryDate: '12/28',
+            cvv: '999',
+            isMasked: true,
           ),
         ),
       );
@@ -75,36 +82,33 @@ void main() {
     testWidgets('Renders Frozen overlay when isFrozen is true',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'John Doe',
-              expiryDate: '12/28',
-              cvv: '999',
-              isFrozen: true,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'John Doe',
+            expiryDate: '12/28',
+            cvv: '999',
+            isFrozen: true,
           ),
         ),
       );
 
       expect(find.text('FROZEN'), findsOneWidget);
-      expect(find.byIcon(Icons.lock), findsOneWidget);
+      expect(find.byIcon(const IconData(0xe3ae, fontFamily: 'MaterialIcons')),
+          findsOneWidget);
     });
 
     testWidgets('Renders reverse face on tap', (WidgetTester tester) async {
       bool? flippedState;
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'John Doe',
-              expiryDate: '12/28',
-              cvv: '999',
-              onFlip: (isFlipped) => flippedState = isFlipped,
-            ),
+        _testApp(
+          HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'John Doe',
+            expiryDate: '12/28',
+            cvv: '999',
+            onFlip: (isFlipped) => flippedState = isFlipped,
           ),
         ),
       );
@@ -121,15 +125,13 @@ void main() {
     testWidgets('Renders card with 3D physical thickness',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Alexander Wright',
-              expiryDate: '09/29',
-              cvv: '842',
-              thickness: 5.0,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Alexander Wright',
+            expiryDate: '09/29',
+            cvv: '842',
+            thickness: 5.0,
           ),
         ),
       );
@@ -140,15 +142,13 @@ void main() {
     testWidgets('Renders custom bankLogo when provided',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Jane Doe',
-              expiryDate: '10/30',
-              cvv: '123',
-              bankLogo: Text('NEOBANK PREMIUM'),
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Jane Doe',
+            expiryDate: '10/30',
+            cvv: '123',
+            bankLogo: Text('NEOBANK PREMIUM'),
           ),
         ),
       );

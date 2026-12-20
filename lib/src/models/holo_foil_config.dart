@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Style variants for the holographic security foil reflection.
 enum HoloStyle {

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_brand.dart';
 import '../models/card_text_finish.dart';
 import '../models/dynamic_cvv_config.dart';
@@ -431,7 +432,7 @@ class _HorizontalCardState extends State<HorizontalCard>
 
       final shadedColor = Color.lerp(
         edgeColor,
-        Colors.black,
+        CardColors.black,
         progress * 0.35,
       )!;
 
@@ -487,12 +488,12 @@ class _FrozenCardOverlay extends StatelessWidget {
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.lock, color: Color(0xFF38BDF8), size: 16),
+              Icon(CardIcons.lock, color: Color(0xFF38BDF8), size: 16),
               SizedBox(width: 8),
               Text(
                 'FROZEN',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: CardColors.white,
                   fontWeight: FontWeight.w800,
                   fontSize: 11,
                   letterSpacing: 1.5,
@@ -516,7 +517,7 @@ class _ExpiredCardOverlay extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
-        color: Colors.black.withValues(alpha: 0.5),
+        color: CardColors.black.withValues(alpha: 0.5),
       ),
       child: Center(
         child: Transform.rotate(
@@ -526,12 +527,12 @@ class _ExpiredCardOverlay extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xDDDC2626),
               borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: Colors.white, width: 1.5),
+              border: Border.all(color: CardColors.white, width: 1.5),
             ),
             child: const Text(
               'EXPIRED',
               style: TextStyle(
-                color: Colors.white,
+                color: CardColors.white,
                 fontWeight: FontWeight.w900,
                 fontSize: 13,
                 letterSpacing: 2.0,

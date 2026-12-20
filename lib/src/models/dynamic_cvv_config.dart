@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Configuration options for the dynamic rolling CVV/CVC feature.
 @immutable

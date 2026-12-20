@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a metallic EMV contact chip with circuit trace divisions.
 class HorizontalEmvChip extends StatelessWidget {

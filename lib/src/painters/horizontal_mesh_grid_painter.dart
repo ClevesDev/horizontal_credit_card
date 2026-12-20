@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Renders a precision isometric micro-grid pattern for modern fintech cards,
 /// representing digital encryption, blockchain nodes, or high-tech security architecture.
