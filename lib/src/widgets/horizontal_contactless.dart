@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 
 /// Renders a vector contactless NFC payment icon.
 class HorizontalContactless extends StatelessWidget {
@@ -12,7 +13,7 @@ class HorizontalContactless extends StatelessWidget {
   const HorizontalContactless({
     super.key,
     this.size = 20.0,
-    this.color = Colors.white,
+    this.color = CardColors.white,
   });
 
   @override

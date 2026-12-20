@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_text_finish.dart';
 import '../models/horizontal_card_theme.dart';
 import '../painters/horizontal_mesh_grid_painter.dart';
@@ -26,7 +27,7 @@ class CardPresets {
           end: Alignment.bottomRight,
         ),
         backgroundColor: Color(0xFFBE123C),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         labelColor: Color(0xDDFECDD3),
         edgeColor: Color(0xFF9F1239),
         textFinish: CardTextFinish.embossed,
@@ -59,7 +60,7 @@ class CardPresets {
           end: Alignment.bottomRight,
         ),
         backgroundColor: Color(0xFF6D28D9),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         labelColor: Color(0xDDD8B4FE),
         edgeColor: Color(0xFF5B21B6),
         textFinish: CardTextFinish.embossed,
@@ -92,7 +93,7 @@ class CardPresets {
           end: Alignment.bottomRight,
         ),
         backgroundColor: Color(0xFF0284C7),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         labelColor: Color(0xDDBAE6FD),
         edgeColor: Color(0xFF0369A1),
         textFinish: CardTextFinish.embossed,
@@ -225,7 +226,7 @@ class CardPresets {
   /// Intense cobalt blue solid card inspired by international premium debit banking.
   static HorizontalCardTheme get solidCobaltBlue => const HorizontalCardTheme(
         backgroundColor: Color(0xFF1D4ED8),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         labelColor: Color(0xCCBFDBFE),
         edgeColor: Color(0xFF1E40AF),
         textFinish: CardTextFinish.embossed,
@@ -244,7 +245,7 @@ class CardPresets {
   /// Vibrant hot coral orange-red solid card inspired by Monzo UK.
   static HorizontalCardTheme get solidHotCoral => const HorizontalCardTheme(
         backgroundColor: Color(0xFFFF4D4D),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         labelColor: Color(0xCCFFE4E6),
         edgeColor: Color(0xFFDC2626),
         textFinish: CardTextFinish.embossed,
@@ -263,7 +264,7 @@ class CardPresets {
   /// Iconic solid electric purple inspired by Nubank / modern Latin American fintech.
   static HorizontalCardTheme get solidNubankPurple => const HorizontalCardTheme(
         backgroundColor: Color(0xFF820AD1),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         labelColor: Color(0xCCE9D5FF),
         edgeColor: Color(0xFF6B21A8),
         textFinish: CardTextFinish.embossed,
@@ -282,7 +283,7 @@ class CardPresets {
   /// Deep Swiss private banking emerald green solid card.
   static HorizontalCardTheme get solidEmerald => const HorizontalCardTheme(
         backgroundColor: Color(0xFF047857),
-        textColor: Colors.white,
+        textColor: CardColors.white,
         labelColor: Color(0xCCA7F3D0),
         edgeColor: Color(0xFF065F46),
         textFinish: CardTextFinish.embossed,

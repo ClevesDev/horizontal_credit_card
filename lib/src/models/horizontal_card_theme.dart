@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../painters/horizontal_guilloche_painter.dart';
 import 'card_text_finish.dart';
 
@@ -41,7 +42,7 @@ class HorizontalCardTheme {
   const HorizontalCardTheme({
     this.backgroundGradient,
     this.backgroundColor = const Color(0xFF1E293B),
-    this.textColor = Colors.white,
+    this.textColor = CardColors.white,
     this.labelColor = const Color(0x99FFFFFF),
     this.textFinish = CardTextFinish.flat,
     this.backgroundPainter,
@@ -81,7 +82,7 @@ class HorizontalCardTheme {
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
     ),
-    textColor: Colors.white,
+    textColor: CardColors.white,
     labelColor: Color(0xAAFFFFFF),
     edgeColor: Color(0xFF581C87),
     border: Border.fromBorderSide(

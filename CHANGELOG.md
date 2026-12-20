@@ -1,3 +1,8 @@
+## 0.0.3
+
+* **Flutter 3.50+ Compatibility (160/160 Pub Points):** Migrated the entire library (`lib/`) and package test suite from the deprecated `package:flutter/material.dart` to pure `package:flutter/widgets.dart`, preserving zero external runtime dependencies and full API/icon compatibility.
+* **Minimum Flutter Constraint:** Updated `environment.flutter` to `>=3.27.0` to match usage of `Color.withValues`.
+
 ## 0.0.2
 
 * **Documentation & Asset Optimization:**

@@ -1,6 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horizontal_credit_card/horizontal_credit_card.dart';
+
+Widget _testApp(Widget child) {
+  return WidgetsApp(
+    color: const Color(0xFF000000),
+    pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
+      return PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (context, _, __) => builder(context),
+      );
+    },
+    home: child,
+  );
+}
 
 void main() {
   group('DynamicCvvConfig and DynamicCvvController Tests', () {
@@ -60,12 +73,10 @@ void main() {
     testWidgets('Renders dynamic CVV digits and circular progress ring',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: HorizontalDynamicCvv(
-                initialCvv: '842',
-              ),
+        _testApp(
+          const Center(
+            child: HorizontalDynamicCvv(
+              initialCvv: '842',
             ),
           ),
         ),
@@ -79,13 +90,11 @@ void main() {
     testWidgets('Renders masked digits when isMasked is true',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: HorizontalDynamicCvv(
-                initialCvv: '842',
-                isMasked: true,
-              ),
+        _testApp(
+          const Center(
+            child: HorizontalDynamicCvv(
+              initialCvv: '842',
+              isMasked: true,
             ),
           ),
         ),
@@ -106,12 +115,10 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Center(
-              child: HorizontalDynamicCvv(
-                controller: controller,
-              ),
+        _testApp(
+          Center(
+            child: HorizontalDynamicCvv(
+              controller: controller,
             ),
           ),
         ),
@@ -134,16 +141,14 @@ void main() {
         'Card renders dynamic CVV widget when isDynamicCvv is true on back',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Alexander Wright',
-              expiryDate: '09/29',
-              cvv: '739',
-              isFlipped: true,
-              isDynamicCvv: true,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Alexander Wright',
+            expiryDate: '09/29',
+            cvv: '739',
+            isFlipped: true,
+            isDynamicCvv: true,
           ),
         ),
       );
@@ -156,16 +161,14 @@ void main() {
         'Card renders static CVV box when isDynamicCvv is false on back',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Alexander Wright',
-              expiryDate: '09/29',
-              cvv: '739',
-              isFlipped: true,
-              isDynamicCvv: false,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Alexander Wright',
+            expiryDate: '09/29',
+            cvv: '739',
+            isFlipped: true,
+            isDynamicCvv: false,
           ),
         ),
       );

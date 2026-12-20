@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import '../internal/card_palette.dart';
 import '../models/card_brand.dart';
 import '../models/dynamic_cvv_config.dart';
 import '../models/dynamic_cvv_controller.dart';
@@ -119,7 +120,7 @@ class HorizontalCardBack extends StatelessWidget {
                           height: 30,
                           padding: const EdgeInsets.symmetric(horizontal: 10),
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: CardColors.white,
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
                               color: const Color(0xFFCBD5E1),

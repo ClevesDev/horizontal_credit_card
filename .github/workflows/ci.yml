@@ -30,8 +30,8 @@ jobs:
       - name: Check code formatting
         run: dart format --output=none --set-exit-if-changed .
 
-      - name: Static code analysis
-        run: flutter analyze --no-fatal-infos
+      - name: Static code analysis (package)
+        run: flutter analyze --fatal-infos lib test
 
       - name: Run package unit tests
         run: flutter test
@@ -43,3 +43,9 @@ jobs:
       - name: Run example widget tests
         working-directory: example
         run: flutter test
+
+      - name: Verify pub.dev score with pana (160/160)
+        run: |
+          sudo apt-get update && sudo apt-get install -y webp
+          dart pub global activate pana
+          dart pub global run pana --no-warning --exit-code-threshold 0 .

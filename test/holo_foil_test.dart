@@ -1,6 +1,19 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horizontal_credit_card/horizontal_credit_card.dart';
+
+Widget _testApp(Widget child) {
+  return WidgetsApp(
+    color: const Color(0xFF000000),
+    pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
+      return PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (context, _, __) => builder(context),
+      );
+    },
+    home: child,
+  );
+}
 
 void main() {
   group('HoloFoilConfig Tests', () {
@@ -34,15 +47,13 @@ void main() {
     testWidgets('Does not render holo foil layer when isHolographic is false',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Alexander Wright',
-              expiryDate: '09/29',
-              cvv: '842',
-              isHolographic: false,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Alexander Wright',
+            expiryDate: '09/29',
+            cvv: '842',
+            isHolographic: false,
           ),
         ),
       );
@@ -58,15 +69,13 @@ void main() {
     testWidgets('Renders full holo foil layer when isHolographic is true',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Alexander Wright',
-              expiryDate: '09/29',
-              cvv: '842',
-              isHolographic: true,
-            ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Alexander Wright',
+            expiryDate: '09/29',
+            cvv: '842',
+            isHolographic: true,
           ),
         ),
       );
@@ -82,18 +91,16 @@ void main() {
     testWidgets('Renders security badge style when configured',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Alexander Wright',
-              expiryDate: '09/29',
-              cvv: '842',
-              isHolographic: true,
-              holoConfig: HoloFoilConfig(
-                style: HoloStyle.securityBadge,
-                intensity: 0.6,
-              ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Alexander Wright',
+            expiryDate: '09/29',
+            cvv: '842',
+            isHolographic: true,
+            holoConfig: HoloFoilConfig(
+              style: HoloStyle.securityBadge,
+              intensity: 0.6,
             ),
           ),
         ),
@@ -115,18 +122,16 @@ void main() {
     testWidgets('Renders security stripe style when configured',
         (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(
-            body: HorizontalCard(
-              cardNumber: '4532 8812 9043 7721',
-              cardHolder: 'Alexander Wright',
-              expiryDate: '09/29',
-              cvv: '842',
-              isHolographic: true,
-              holoConfig: HoloFoilConfig(
-                style: HoloStyle.securityStripe,
-                stripeWidth: 28.0,
-              ),
+        _testApp(
+          const HorizontalCard(
+            cardNumber: '4532 8812 9043 7721',
+            cardHolder: 'Alexander Wright',
+            expiryDate: '09/29',
+            cvv: '842',
+            isHolographic: true,
+            holoConfig: HoloFoilConfig(
+              style: HoloStyle.securityStripe,
+              stripeWidth: 28.0,
             ),
           ),
         ),

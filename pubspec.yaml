@@ -1,6 +1,6 @@
 name: horizontal_credit_card
 description: A modern, customizable horizontal credit and debit card UI widget for Flutter with 3D flip, metallic, glassmorphic, and frozen card states.
-version: 0.0.2
+version: 0.0.3
 homepage: https://github.com/ClevesDev/horizontal_credit_card
 repository: https://github.com/ClevesDev/horizontal_credit_card
 issue_tracker: https://github.com/ClevesDev/horizontal_credit_card/issues
@@ -20,7 +20,7 @@ screenshots:
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
-  flutter: '>=3.10.0'
+  flutter: '>=3.27.0'
 
 dependencies:
   flutter:
